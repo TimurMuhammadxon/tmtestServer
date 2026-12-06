@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
+using OnlineTesting.Application.Common.Constants;
 using OnlineTesting.Application.Common.Interfaces;
 using OnlineTesting.Infrastructure.Persistence;
 
@@ -28,10 +29,10 @@ public class SubscriptionChecker : ISubscriptionChecker
         var result = await _db.Subscriptions
             .AnyAsync(s => s.UserId == userId && s.ExpiresAt > now, ct);
 
-        // Free trial: full access during the first 24h after registration.
+        // Free trial: full access during the first N days after registration.
         if (!result)
             result = await _db.Users
-                .AnyAsync(u => u.Id == userId && u.CreatedAt > now.AddDays(-1), ct);
+                .AnyAsync(u => u.Id == userId && u.CreatedAt > now.AddDays(-TrialPolicy.TrialDays), ct);
 
         _cache.Set(key, result, CacheDuration);
         return result;

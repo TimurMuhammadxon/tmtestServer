@@ -1,5 +1,6 @@
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using OnlineTesting.Application.Common.Constants;
 using OnlineTesting.Application.Common.Exceptions;
 using OnlineTesting.Application.Common.Interfaces;
 
@@ -39,7 +40,7 @@ public class GetMySubscriptionHandler : IRequestHandler<GetMySubscriptionQuery, 
         if (result is not null)
             return result;
 
-        // No subscription row → free trial during the first 24h after registration.
+        // No subscription row → free trial during the first N days after registration.
         var now = DateTime.UtcNow;
         var createdAt = await _db.Users
             .AsNoTracking()
@@ -49,7 +50,7 @@ public class GetMySubscriptionHandler : IRequestHandler<GetMySubscriptionQuery, 
 
         if (createdAt is not null)
         {
-            var trialEnd = createdAt.Value.AddDays(1);
+            var trialEnd = createdAt.Value.AddDays(TrialPolicy.TrialDays);
             if (trialEnd > now)
                 return new MySubscriptionDto(
                     Guid.Empty, "Trial", "", 0m, createdAt.Value, trialEnd, IsActive: true, IsTrial: true);
