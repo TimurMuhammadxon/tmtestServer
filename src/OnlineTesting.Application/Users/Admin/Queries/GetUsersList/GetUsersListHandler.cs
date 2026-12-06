@@ -19,8 +19,11 @@ public class GetUsersListHandler : IRequestHandler<GetUsersListQuery, PagedResul
 
         if (!string.IsNullOrWhiteSpace(request.Search))
         {
-            var pattern = $"%{request.Search.Trim().ToLower()}%";
-            query = query.Where(u => EF.Functions.Like(u.Email.ToLower(), pattern));
+            var term = request.Search.Trim();
+            var pattern = $"%{term.ToLower()}%";
+            query = query.Where(u =>
+                EF.Functions.Like(u.Email.ToLower(), pattern)
+                || (u.PhoneNumber != null && u.PhoneNumber.Contains(term)));
         }
 
         var total = await query.CountAsync(ct);
@@ -33,6 +36,7 @@ public class GetUsersListHandler : IRequestHandler<GetUsersListQuery, PagedResul
             {
                 u.Id,
                 u.Email,
+                u.PhoneNumber,
                 u.FirstName,
                 u.LastName,
                 u.Role,
@@ -49,6 +53,7 @@ public class GetUsersListHandler : IRequestHandler<GetUsersListQuery, PagedResul
             .Select(r => new UserAdminDto(
                 r.Id,
                 r.Email,
+                r.PhoneNumber,
                 r.FirstName,
                 r.LastName,
                 r.Role.ToString(),

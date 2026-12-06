@@ -9,6 +9,7 @@ public record GetUsersListQuery(string? Search, int Page = 1, int PageSize = 20)
 public record UserAdminDto(
     Guid Id,
     string Email,
+    string? PhoneNumber,
     string? FirstName,
     string? LastName,
     string Role,
