@@ -12,6 +12,7 @@ public class User : Entity
     public string? FirstName { get; private set; }
     public string? LastName { get; private set; }
     public string? PasswordHash { get; private set; }
+    public string? PhoneNumber { get; private set; }
     public bool EmailConfirmed { get; private set; }
     public Role Role { get; private set; }
     public bool IsActive { get; private set; }
@@ -94,6 +95,16 @@ public class User : Entity
     {
         FirstName = firstName?.Trim();
         LastName = lastName?.Trim();
+    }
+
+    /// <summary>
+    /// Set the verified phone number (E.164). The number is only ever obtained
+    /// from Telegram (verified contact) or via a code delivered to Telegram,
+    /// so a non-null value means the phone is confirmed. Pass null to clear.
+    /// </summary>
+    public void SetPhoneNumber(string? phoneNumber)
+    {
+        PhoneNumber = string.IsNullOrWhiteSpace(phoneNumber) ? null : phoneNumber.Trim();
     }
 
     public void SetCredentials(string email, string passwordHash)

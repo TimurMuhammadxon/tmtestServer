@@ -163,5 +163,6 @@ public static class DependencyInjection
 
         // Singleton: валидатор без mutable state, secret_key кэшируется в конструкторе.
         services.AddSingleton<ITelegramAuthValidator, TelegramAuthValidator>();
+        services.AddSingleton<ITelegramNotifier, TelegramNotifier>();
     }
 }

@@ -18,6 +18,7 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
     public DbSet<User> Users => Set<User>();
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
     public DbSet<ExternalLogin> ExternalLogins => Set<ExternalLogin>();
+    public DbSet<PhoneLoginCode> PhoneLoginCodes => Set<PhoneLoginCode>();
 
     public DbSet<Language> Languages => Set<Language>();
     public DbSet<Topic> Topics => Set<Topic>();

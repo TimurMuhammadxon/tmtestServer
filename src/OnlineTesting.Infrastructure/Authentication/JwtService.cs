@@ -33,6 +33,8 @@ public class JwtService : IJwtService
             claims.Add(new(JwtRegisteredClaimNames.GivenName, user.FirstName));
         if (!string.IsNullOrWhiteSpace(user.LastName))
             claims.Add(new(JwtRegisteredClaimNames.FamilyName, user.LastName));
+        if (!string.IsNullOrWhiteSpace(user.PhoneNumber))
+            claims.Add(new("phone_number", user.PhoneNumber));
 
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_options.Key));
         var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);

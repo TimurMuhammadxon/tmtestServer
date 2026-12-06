@@ -17,6 +17,12 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(u => u.LastName).HasMaxLength(100);
 
         builder.Property(u => u.PasswordHash).HasMaxLength(256); // nullable
+
+        builder.Property(u => u.PhoneNumber).HasMaxLength(20); // nullable, E.164 (+998XXXXXXXXX)
+        builder.HasIndex(u => u.PhoneNumber)
+            .IsUnique()
+            .HasFilter("phone_number IS NOT NULL");
+
         builder.Property(u => u.EmailConfirmed).IsRequired();
         builder.Property(u => u.Role).HasConversion<int>().IsRequired();
         builder.Property(u => u.IsActive).IsRequired();

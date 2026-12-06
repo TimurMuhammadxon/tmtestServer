@@ -15,6 +15,7 @@ public interface IApplicationDbContext
     DbSet<User> Users { get; }
     DbSet<RefreshToken> RefreshTokens { get; }
     DbSet<ExternalLogin> ExternalLogins { get; }
+    DbSet<PhoneLoginCode> PhoneLoginCodes { get; }
     DbSet<Language> Languages { get; }
     DbSet<Topic> Topics { get; }
     DbSet<TopicTranslation> TopicTranslations { get; }
